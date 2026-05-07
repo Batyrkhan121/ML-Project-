@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-grafana-bg: #020617;
+  /* Slate-950 */
+  --color-grafana-panel: #0f172a;
+  /* Slate-900 for slightly lighter panels */
+  --color-grafana-panel-border: #1e293b;
+  /* Slate-800 for borders */
+  --color-grafana-text: #94a3b8;
+  /* Slate-400 */
+  --color-grafana-text-title: #f8fafc;
+  /* Slate-50 */
+  --color-grafana-muted: #64748b;
+  /* Slate-500 */
+  --color-grafana-blue: #3b82f6;
+  /* Blue-500 */
+  --color-grafana-red: #e11d48;
+  /* Rose-600 */
+  --color-grafana-red-glow: rgba(225, 29, 72, 0.2);
+  --color-grafana-green: #10b981;
+  /* Emerald-500 */
+  --color-grafana-orange: #f97316;
+  /* Orange-500 */
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-grafana-bg);
+  color: var(--color-grafana-text);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base utility classes matching Modern Dark Theme aesthetic */
+.panel {
+  background-color: var(--color-grafana-panel);
+  border: 1px solid var(--color-grafana-panel-border);
+  border-radius: 8px;
+  /* Softer, modern corners */
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.panel:hover {
+  border-color: #334155;
+  /* Slate-700 on hover */
+}
+
+.panel-header {
+  padding: 16px 24px;
+  /* Larger padding */
+  color: var(--color-grafana-text-title);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-grafana-panel-border);
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+}
+
+.panel-content {
+  padding: 24px;
+  /* Larger gap/padding */
+}
+
+.alert-pulse {
+  animation: pulse-rose 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes pulse-rose {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-grafana-red-glow);
+    border-color: var(--color-grafana-red);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(225, 29, 72, 0);
+    border-color: rgba(225, 29, 72, 0.5);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+    border-color: var(--color-grafana-panel-border);
+  }
+}
