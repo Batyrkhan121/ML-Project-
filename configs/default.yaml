@@ -1,0 +1,19 @@
+model:
+  version: "v1"
+  type: "lightgbm"
+
+training:
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+  cv_folds: 5
+
+feature_selection:
+  method: "anova_f"
+  top_k: 50
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 2
+  timeout: 30

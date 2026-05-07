@@ -1,0 +1,103 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pqc-ids"
+version = "0.1.0"
+description = "Post-Quantum TLS Intrusion Detection System"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["intrusion-detection", "post-quantum", "tls", "machine-learning", "anomaly-detection"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core ML (needed by API for inference pipeline)
+    "scikit-learn>=1.6,<2.0",
+    "lightgbm>=4.4,<5.0",
+    "numpy>=2.0,<3.0",
+    "pandas>=2.2,<4.0",
+    "joblib>=1.4,<2.0",
+    "scipy>=1.10,<2.0",
+    # API serving
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "pydantic>=2.10,<3.0",
+    "httpx>=0.27,<1.0",
+    # Explainability (SHAP at inference time)
+    "shap>=0.46,<1.0",
+    # Observability
+    "structlog>=24.4,<26.0",
+    # Config
+    "pyyaml>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+# Streamlit dashboard — installed in the UI Docker image only
+ui = [
+    "streamlit>=1.40,<2.0",
+]
+# Training pipeline extras — not needed in any runtime image
+train = [
+    "optuna>=4.0,<5.0",
+    "matplotlib>=3.9,<4.0",
+]
+# Full local dev: everything above plus test/lint tooling
+dev = [
+    "pytest>=8.3,<10.0",
+    "pytest-cov>=6.0,<7.0",
+    "pytest-asyncio>=0.24,<1.0",
+    "ruff>=0.9,<1.0",
+    "mypy>=1.14,<2.0",
+    "pre-commit>=4.0,<5.0",
+    "optuna>=4.0,<5.0",
+    "matplotlib>=3.9,<4.0",
+    "streamlit>=1.40,<2.0",
+]
+
+[project.scripts]
+pqc-ids-serve = "pqc_ids.serving.api:main"
+pqc-ids-ui    = "pqc_ids.ui.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pqc_ids"]
+
+[tool.pytest.ini_options]
+testpaths    = ["tests"]
+addopts      = "-ra -q --cov=src/pqc_ids --cov-report=term-missing"
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length    = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ANN"]
+ignore = ["ANN101", "ANN102", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN"]
+
+[tool.mypy]
+python_version         = "3.11"
+strict                 = false
+disallow_subclassing_any = false
+disallow_untyped_calls = false
+warn_return_any = false
+disallow_any_generics = false
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pqc_ids.models.trainer",
+    "pqc_ids.models.evaluate",
+    "pqc_ids.models.tune",
+]
+ignore_errors = true

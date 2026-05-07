@@ -1,0 +1,22 @@
+src\pqc_ids\monitoring\drift.py:165: error: Argument "severity" to "DriftReport" has incompatible type "str"; expected "Literal['low', 'medium', 'high']"  [arg-type]
+src\pqc_ids\models\explain.py:28: error: "object" has no attribute "base_estimator"  [attr-defined]
+src\pqc_ids\models\explain.py:53: error: "object" has no attribute "transform"  [attr-defined]
+src\pqc_ids\serving\inference.py:50: error: Unused "type: ignore" comment  [unused-ignore]
+src\pqc_ids\serving\inference.py:110: error: Argument "label" to "PredictionResponse" has incompatible type "str"; expected "Literal['normal', 'anomaly']"  [arg-type]
+src\pqc_ids\models\trainer.py:11: error: Library stubs not installed for "yaml"  [import-untyped]
+src\pqc_ids\models\trainer.py:11: note: Hint: "python3 -m pip install types-PyYAML"
+src\pqc_ids\models\trainer.py:11: note: (or run "mypy --install-types" to install all missing stub packages)
+src\pqc_ids\models\trainer.py:11: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+src\pqc_ids\serving\api.py:109: error: Unused "type: ignore" comment  [unused-ignore]
+src\pqc_ids\serving\api.py:109: error: "Response" has no attribute "body_iterator"  [attr-defined]
+src\pqc_ids\serving\api.py:109: note: Error code "attr-defined" not covered by "type: ignore" comment
+src\pqc_ids\models\evaluate.py:172: error: Argument 2 to "min" has incompatible type "int"; expected "signedinteger[_32Bit | _64Bit]"  [arg-type]
+src\pqc_ids\models\evaluate.py:217: error: Argument 1 to "float" has incompatible type "object"; expected "str | Buffer | SupportsFloat | SupportsIndex"  [arg-type]
+src\pqc_ids\models\evaluate.py:218: error: Unused "type: ignore" comment  [unused-ignore]
+src\pqc_ids\models\evaluate.py:221: error: Value of type "object" is not indexable  [index]
+src\pqc_ids\models\evaluate.py:222: error: Value of type "object" is not indexable  [index]
+src\pqc_ids\models\evaluate.py:235: error: "object" has no attribute "predict_proba"  [attr-defined]
+src\pqc_ids\models\evaluate.py:299: error: Argument 1 to "float" has incompatible type "object"; expected "str | Buffer | SupportsFloat | SupportsIndex"  [arg-type]
+src\pqc_ids\models\evaluate.py:300: error: Argument 1 to "float" has incompatible type "object"; expected "str | Buffer | SupportsFloat | SupportsIndex"  [arg-type]
+src\pqc_ids\models\tune.py:135: error: Argument 1 to "round" has incompatible type "float | None"; expected "_SupportsRound2[float]"  [arg-type]
+Found 17 errors in 7 files (checked 42 source files)

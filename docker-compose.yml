@@ -1,0 +1,45 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: pqc-ids-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: INFO
+    volumes:
+      # Model artifact and reports are baked into the volume, not the image.
+      # Run `make finalize` before `docker compose up` so the file exists.
+      - ./artifacts:/app/artifacts:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    networks:
+      - pqc_net
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    image: pqc-ids-ui:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_URL: http://api:8000
+    restart: unless-stopped
+    networks:
+      - pqc_net
+
+networks:
+  pqc_net:
+    driver: bridge
